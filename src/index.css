@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "./styles/modern-theme.css";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+}
+
+#root {
+  min-height: 100vh;
+  background: var(--gradient-surface);
+}
