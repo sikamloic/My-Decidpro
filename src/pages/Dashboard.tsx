@@ -24,6 +24,49 @@ import { globalKPIs, priorityProjects, aiRecommendations, monthlyTrends } from '
 
 export default function Dashboard() {
   const [selectedRecommendation, setSelectedRecommendation] = useState<string | null>(null)
+  const [selectedMonth, setSelectedMonth] = useState<string | null>(null)
+
+  // Weekly data for each month - with crossing curves and budget overruns
+  const weeklyData: Record<string, any[]> = {
+    'Jan': [
+      { week: 'S1', budget: 12000000, expenses: 10000000 },
+      { week: 'S2', budget: 12000000, expenses: 13000000 },
+      { week: 'S3', budget: 12000000, expenses: 9500000 },
+      { week: 'S4', budget: 12000000, expenses: 7500000 },
+    ],
+    'Fév': [
+      { week: 'S1', budget: 13000000, expenses: 11000000 },
+      { week: 'S2', budget: 13000000, expenses: 14000000 },
+      { week: 'S3', budget: 13000000, expenses: 11500000 },
+      { week: 'S4', budget: 13000000, expenses: 6000000 },
+    ],
+    'Mar': [
+      { week: 'S1', budget: 12000000, expenses: 10500000 },
+      { week: 'S2', budget: 12000000, expenses: 13500000 },
+      { week: 'S3', budget: 12000000, expenses: 11000000 },
+      { week: 'S4', budget: 12000000, expenses: 8000000 },
+    ],
+    'Avr': [
+      { week: 'S1', budget: 15000000, expenses: 13000000 },
+      { week: 'S2', budget: 15000000, expenses: 16000000 },
+      { week: 'S3', budget: 15000000, expenses: 14000000 },
+      { week: 'S4', budget: 15000000, expenses: 7000000 },
+    ],
+    'Mai': [
+      { week: 'S1', budget: 14500000, expenses: 12500000 },
+      { week: 'S2', budget: 14500000, expenses: 15500000 },
+      { week: 'S3', budget: 14500000, expenses: 13000000 },
+      { week: 'S4', budget: 14500000, expenses: 8500000 },
+    ],
+    'Juin': [
+      { week: 'S1', budget: 15000000, expenses: 13500000 },
+      { week: 'S2', budget: 15000000, expenses: 16500000 },
+      { week: 'S3', budget: 15000000, expenses: 14500000 },
+      { week: 'S4', budget: 15000000, expenses: 9000000 },
+    ],
+  }
+
+  const currentData = selectedMonth ? weeklyData[selectedMonth] : monthlyTrends
 
   return (
     <div className="space-y-6">
@@ -244,11 +287,28 @@ export default function Dashboard() {
 
           {/* Graphique d'évolution */}
           <div className="card-modern p-6">
-            <h2 className="text-lg font-semibold text-[var(--text-primary)] mb-4">
-              Évolution globale
-            </h2>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+                Évolution globale
+              </h2>
+              <div className="flex gap-2">
+                {Object.keys(weeklyData).map((month) => (
+                  <button
+                    key={month}
+                    onClick={() => setSelectedMonth(selectedMonth === month ? null : month)}
+                    className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+                      selectedMonth === month
+                        ? 'bg-[var(--primary-500)] text-white'
+                        : 'bg-[var(--gray-100)] text-[var(--text-secondary)] hover:bg-[var(--gray-200)]'
+                    }`}
+                  >
+                    {month}
+                  </button>
+                ))}
+              </div>
+            </div>
             <ResponsiveContainer width="100%" height={250}>
-              <AreaChart data={monthlyTrends}>
+              <AreaChart data={currentData}>
                 <defs>
                   <linearGradient id="colorBudget" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
@@ -261,7 +321,7 @@ export default function Dashboard() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--gray-200)" />
                 <XAxis 
-                  dataKey="month" 
+                  dataKey={selectedMonth ? 'week' : 'month'} 
                   stroke="var(--gray-400)"
                   fontSize={12}
                 />
@@ -279,8 +339,8 @@ export default function Dashboard() {
                 <Legend />
                 <Area
                   type="monotone"
-                  dataKey="revenue"
-                  name="Budget annuel"
+                  dataKey="budget"
+                  name="Budget mensuel"
                   stroke="#3b82f6"
                   fillOpacity={1}
                   fill="url(#colorBudget)"
@@ -332,13 +392,6 @@ export default function Dashboard() {
               Accès rapide
             </h2>
             <div className="space-y-2">
-              <Link to="/simulation" className="btn-secondary w-full justify-between">
-                <span className="flex items-center gap-2">
-                  <LayoutDashboard className="w-4 h-4" />
-                  Simulation
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
               <Link to="/analyse" className="btn-secondary w-full justify-between">
                 <span className="flex items-center gap-2">
                   <TrendingUp className="w-4 h-4" />
@@ -350,6 +403,13 @@ export default function Dashboard() {
                 <span className="flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" />
                   Risques
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/administration" className="btn-secondary w-full justify-between">
+                <span className="flex items-center gap-2">
+                  <Target className="w-4 h-4" />
+                  Administration
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </Link>

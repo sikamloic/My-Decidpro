@@ -19,6 +19,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { to: '/', icon: LayoutDashboard, label: 'Tableau de bord' },
   { to: '/projets', icon: FolderKanban, label: 'Projets' },
+  { to: '/simulation', icon: BarChart3, label: 'Simulation' },
   { to: '/analyse', icon: BarChart3, label: 'Analyse & Prévisions' },
   { to: '/risques', icon: AlertTriangle, label: 'Risques & Alertes', badge: 3 },
   { to: '/administration', icon: Settings, label: 'Administration' },

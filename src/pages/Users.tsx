@@ -3,15 +3,15 @@ import { Users, UserPlus, Shield, Mail, X } from 'lucide-react'
 import Badge from '../components/UI/Badge'
 
 const initialUsers = [
-  { id: 'u1', name: 'Brice Atchoukeu', email: 'b.atchoukeu@decidpro.cm', role: 'admin', department: 'Direction Générale', status: 'actif', lastLogin: '2025-05-26 14:30' },
-  { id: 'u2', name: 'SEFFI Peguy', email: 's.peguy@decidpro.cm', role: 'manager', department: 'Informatique', status: 'actif', lastLogin: '2025-05-26 13:15' },
-  { id: 'u3', name: 'Marie-Claire Biya', email: 'm.biya@decidpro.cm', role: 'manager', department: 'Ressources Humaines', status: 'actif', lastLogin: '2025-05-26 12:45' },
-  { id: 'u4', name: 'Jean-Baptiste Nguemo', email: 'jb.nguemo@decidpro.cm', role: 'manager', department: 'Finance', status: 'actif', lastLogin: '2025-05-26 11:20' },
-  { id: 'u5', name: 'Djouatsa Jasmine', email: 'd.jasmine@decidpro.cm', role: 'manager', department: 'Marketing', status: 'actif', lastLogin: '2025-05-26 10:55' },
-  { id: 'u6', name: 'David Ndongo', email: 'd.ndongo@decidpro.cm', role: 'manager', department: 'Création Graphique', status: 'actif', lastLogin: '2025-05-26 09:30' },
-  { id: 'u7', name: 'Sophie Mbarga', email: 's.mbarga@decidpro.cm', role: 'analyst', department: 'Finance', status: 'actif', lastLogin: '2025-05-25 16:20' },
-  { id: 'u8', name: 'Robert Nkomo', email: 'r.nkomo@decidpro.cm', role: 'viewer', department: 'Informatique', status: 'inactif', lastLogin: '2025-05-20 09:15' },
-  { id: 'u9', name: 'Maelys GWEND', email: 'm.gwend@decidpro.cm', role: 'Administrateur', department: 'IT', status: 'actif', lastLogin: '2025-06-04 08:00' }
+  { id: 'u1', name: 'Brice Atchoukeu', email: 'b.atchoukeu@zenafrica.com', role: 'admin', department: 'Direction Générale', status: 'actif', lastLogin: '2025-05-26 14:30' },
+  { id: 'u2', name: 'SEFFI Peguy', email: 's.peguy@zenafrica.com', role: 'manager', department: 'Informatique', status: 'actif', lastLogin: '2025-05-26 13:15' },
+  { id: 'u3', name: 'Marie-Claire Biya', email: 'm.biya@zenafrica.com', role: 'manager', department: 'Ressources Humaines', status: 'actif', lastLogin: '2025-05-26 12:45' },
+  { id: 'u4', name: 'Jean-Baptiste Nguemo', email: 'jb.nguemo@zenafrica.com', role: 'manager', department: 'Finance', status: 'actif', lastLogin: '2025-05-26 11:20' },
+  { id: 'u5', name: 'Djouatsa Jasmine', email: 'd.jasmine@zenafrica.com', role: 'manager', department: 'Marketing', status: 'actif', lastLogin: '2025-05-26 10:55' },
+  { id: 'u6', name: 'David Ndongo', email: 'd.ndongo@zenafrica.com', role: 'manager', department: 'Création Graphique', status: 'actif', lastLogin: '2025-05-26 09:30' },
+  { id: 'u7', name: 'Sophie Mbarga', email: 's.mbarga@zenafrica.com', role: 'analyst', department: 'Finance', status: 'actif', lastLogin: '2025-05-25 16:20' },
+  { id: 'u8', name: 'Robert Nkomo', email: 'r.nkomo@zenafrica.com', role: 'viewer', department: 'Informatique', status: 'inactif', lastLogin: '2025-05-20 09:15' },
+  { id: 'u9', name: 'Maelys GWEND', email: 'm.gwend@zenafrica.com', role: 'Administrateur', department: 'IT', status: 'actif', lastLogin: '2025-06-04 08:00' }
 ]
 
 export default function ZenUsers() {
@@ -85,7 +85,7 @@ export default function ZenUsers() {
                   value={newUser.email}
                   onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
                   className="w-full px-4 py-2 bg-[rgba(148,163,184,0.1)] border border-[rgba(148,163,184,0.2)] rounded-lg text-white placeholder-[#64748b] focus:outline-none focus:border-blue-500"
-                  placeholder="email@decidpro.cm"
+                  placeholder="email@zenafrica.com"
                 />
               </div>
               <div>

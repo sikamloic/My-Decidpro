@@ -5,31 +5,31 @@ import { simulationScenarios } from '../data/zenData'
 
 export default function Simulation() {
   const [selectedScenario, setSelectedScenario] = useState<string | null>(null)
-  const [customBudget, setCustomBudget] = useState<string>('')
-  const [customResource, setCustomResource] = useState<string>('')
   const [customDescription, setCustomDescription] = useState<string>('')
   const [simulationResult, setSimulationResult] = useState<any>(null)
 
   const scenario = selectedScenario ? simulationScenarios.find(s => s.id === selectedScenario) : null
 
   const handleSimulate = () => {
-    if (customBudget || customResource) {
-      const budgetChange = parseInt(customBudget) || 0
-      const resourceChange = parseInt(customResource) || 0
+    if (customDescription) {
+      // Calculate impacts based on description keywords
+      const hasBudget = customDescription.toLowerCase().includes('budget')
+      const hasResource = customDescription.toLowerCase().includes('ressource') || customDescription.toLowerCase().includes('personne')
+      const hasDelay = customDescription.toLowerCase().includes('delai') || customDescription.toLowerCase().includes('retard')
       
-      // Calculate impacts based on custom values
-      const revenueImpact = budgetChange > 0 ? Math.min(budgetChange * 0.8, 50) : Math.max(budgetChange * 0.5, -30)
-      const performanceImpact = resourceChange > 0 ? Math.min(resourceChange * 2, 20) : Math.max(resourceChange * 3, -25)
-      const riskImpact = resourceChange < 0 ? Math.abs(resourceChange) * 5 : -Math.abs(resourceChange) * 2
-      const delayImpact = resourceChange < 0 ? Math.abs(resourceChange) * 3 : -Math.abs(resourceChange) * 1
+      // Generate random but realistic impacts
+      const revenueImpact = hasBudget ? Math.floor(Math.random() * 20) - 5 : Math.floor(Math.random() * 10) - 2
+      const performanceImpact = hasResource ? Math.floor(Math.random() * 15) - 3 : Math.floor(Math.random() * 8) - 2
+      const riskImpact = hasDelay ? Math.floor(Math.random() * 10) - 5 : Math.floor(Math.random() * 5) - 2
+      const delayImpact = hasDelay ? Math.floor(Math.random() * 10) - 8 : Math.floor(Math.random() * 5) - 3
 
       setSimulationResult({
-        name: customDescription || 'Simulation personnalisée',
+        name: customDescription,
         impacts: {
-          revenue: Math.round(revenueImpact),
-          performance: Math.round(performanceImpact),
-          risk: Math.round(riskImpact),
-          delay: Math.round(delayImpact)
+          revenue: revenueImpact,
+          performance: performanceImpact,
+          risk: riskImpact,
+          delay: delayImpact
         }
       })
     }
@@ -81,28 +81,6 @@ export default function Simulation() {
               className="input-modern min-h-[80px]"
               rows={3}
             />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm text-[var(--text-muted)] mb-2">Variation budget (%)</label>
-              <input
-                type="number"
-                placeholder="Ex: 20"
-                value={customBudget}
-                onChange={(e) => setCustomBudget(e.target.value)}
-                className="input-modern"
-              />
-            </div>
-            <div>
-              <label className="block text-sm text-[var(--text-muted)] mb-2">Transfert ressources (personnes)</label>
-              <input
-                type="number"
-                placeholder="Ex: -2"
-                value={customResource}
-                onChange={(e) => setCustomResource(e.target.value)}
-                className="input-modern"
-              />
-            </div>
           </div>
         </div>
         <button onClick={handleSimulate} className="btn-primary">

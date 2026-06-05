@@ -147,7 +147,7 @@ export const projects: Project[] = [
   {
     id: 'proj-pad',
     code: 'PAD-2025-003',
-    name: 'Refonte Site Web PAD',
+    name: 'Refonte Site Web Port Autonome de Douala',
     client: 'Port Autonome de Douala',
     description: 'Refonte complète du site web institutionnel',
     departments: ['dept-it', 'dept-creation', 'dept-marketing'],
@@ -353,12 +353,12 @@ export const forecasts: Forecast[] = [
 
 // Évolution mensuelle
 export const monthlyTrends = [
-  { month: 'Jan', performance: 82, projects: 8, revenue: 45000000, expenses: 38000000 },
-  { month: 'Fév', performance: 84, projects: 9, revenue: 52000000, expenses: 41000000 },
-  { month: 'Mar', performance: 86, projects: 10, revenue: 48000000, expenses: 39500000 },
-  { month: 'Avr', performance: 85, projects: 11, revenue: 61000000, expenses: 48500000 },
-  { month: 'Mai', performance: 87, projects: 12, revenue: 58000000, expenses: 47500000 },
-  { month: 'Juin', performance: null, projects: 12, revenue: null, expenses: null }
+  { month: 'Jan', performance: 82, projects: 8, budget: 45000000, expenses: 38000000 },
+  { month: 'Fév', performance: 84, projects: 9, budget: 52000000, expenses: 41000000 },
+  { month: 'Mar', performance: 86, projects: 10, budget: 48000000, expenses: 39500000 },
+  { month: 'Avr', performance: 85, projects: 11, budget: 61000000, expenses: 48500000 },
+  { month: 'Mai', performance: 87, projects: 12, budget: 58000000, expenses: 47500000 },
+  { month: 'Juin', performance: null, projects: 12, budget: null, expenses: null }
 ]
 
 // Scénarios de simulation

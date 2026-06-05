@@ -142,7 +142,7 @@ export const projects: Project[] = [
   {
     id: 'proj-pad',
     code: 'PAD-2025-003',
-    name: 'Refonte Site Web PAD',
+    name: 'Refonte Site Web Port Autonome de Douala',
     client: 'PAD (Port Autonome de Douala)',
     description: 'Refonte complète du site web institutionnel du Port Autonome de Douala avec espace client et services en ligne',
     departments: ['dept-it', 'dept-creation', 'dept-marketing'],
@@ -619,7 +619,7 @@ export const risks: Risk[] = [
   {
     id: 'risk-003',
     projectId: 'proj-pad',
-    projectName: 'Refonte Site Web PAD',
+    projectName: 'Refonte Site Web Port Autonome de Douala',
     type: 'technique',
     severity: 'high',
     probability: 70,
