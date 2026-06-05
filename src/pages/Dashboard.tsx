@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  LayoutDashboard,
   FolderKanban,
   TrendingUp,
   Target,
@@ -132,40 +131,6 @@ export default function Dashboard() {
             </div>
             <p className="text-2xl font-bold text-[var(--text-primary)]">{globalKPIs.objectivesAchieved}%</p>
           </div>
-        </div>
-      </div>
-
-      {/* Accès rapide - mis en avant */}
-      <div className="card-modern p-6 border-2 border-[var(--primary-200)]">
-        <h2 className="text-lg font-semibold text-[var(--text-primary)] mb-4 flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[var(--primary-500)]" />
-          Accès rapide
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <Link to="/simulation" className="btn-primary w-full justify-center">
-            <span className="flex items-center gap-2">
-              <LayoutDashboard className="w-4 h-4" />
-              Simulation
-            </span>
-          </Link>
-          <Link to="/analyse" className="btn-primary w-full justify-center">
-            <span className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4" />
-              Prévisions
-            </span>
-          </Link>
-          <Link to="/projets" className="btn-secondary w-full justify-center">
-            <span className="flex items-center gap-2">
-              <FolderKanban className="w-4 h-4" />
-              Projets
-            </span>
-          </Link>
-          <Link to="/risques" className="btn-secondary w-full justify-center">
-            <span className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4" />
-              Risques
-            </span>
-          </Link>
         </div>
       </div>
 
@@ -383,36 +348,6 @@ export default function Dashboard() {
               <p className="text-xs text-[var(--text-muted)]">
                 {globalKPIs.budgetConsumed}% du budget annuel consommé
               </p>
-            </div>
-          </div>
-
-          {/* Accès rapide */}
-          <div className="card-modern p-6">
-            <h2 className="text-lg font-semibold text-[var(--text-primary)] mb-4">
-              Accès rapide
-            </h2>
-            <div className="space-y-2">
-              <Link to="/analyse" className="btn-secondary w-full justify-between">
-                <span className="flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4" />
-                  Prévisions
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link to="/risques" className="btn-secondary w-full justify-between">
-                <span className="flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4" />
-                  Risques
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link to="/administration" className="btn-secondary w-full justify-between">
-                <span className="flex items-center gap-2">
-                  <Target className="w-4 h-4" />
-                  Administration
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
           </div>
         </div>
